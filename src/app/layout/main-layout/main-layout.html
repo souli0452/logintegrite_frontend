@@ -16,3 +16,9 @@
     <p class="masque-confidentiel__aide">Revenez sur cette fenêtre pour reprendre.</p>
   </div>
 }
+
+@if (inactivite.avertissement()) {
+  <div class="avertissement-inactivite" role="alert">
+    Sans action de votre part, vous serez déconnecté dans une minute.
+  </div>
+}
