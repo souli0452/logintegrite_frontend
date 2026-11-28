@@ -17,7 +17,9 @@ RUN if [ "$NG_CONFIGURATION" = "production" ]; then \
 RUN npx ng build --configuration ${NG_CONFIGURATION}
 
 # ---- Run ----
-FROM nginx:1.27-alpine
+FROM nginx:1.30-alpine
+# Correctifs du système de base publiés depuis la fabrication de l image
+RUN apk upgrade --no-cache
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist/*/browser /usr/share/nginx/html
 EXPOSE 80
