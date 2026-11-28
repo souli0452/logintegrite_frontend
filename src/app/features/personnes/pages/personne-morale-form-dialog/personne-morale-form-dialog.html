@@ -36,7 +36,7 @@
           <label class="btn-fichier">
             <lucide-icon [name]="icons['Camera']" [size]="14"></lucide-icon>
             <span>{{ aPhoto() ? 'Changer le logo' : 'Ajouter un logo' }}</span>
-            <input type="file" accept="image/*" hidden (change)="choisirPhoto($event)">
+            <input type="file" accept="image/jpeg,image/png" hidden (change)="choisirPhoto($event)">
           </label>
           @if (aPhoto()) {
             <button type="button" class="btn-retirer-photo" (click)="supprimerPhoto()">

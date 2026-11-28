@@ -1,9 +1,10 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, DestroyRef, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Sidebar } from '../sidebar/sidebar';
 import { Topbar } from '../topbar/topbar';
 import { Filigrane } from '../filigrane/filigrane';
 import { PosteSecuriteService } from '../../core/security/poste-securite.service';
+import { InactiviteService } from '../../core/auth/inactivite.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,8 +16,11 @@ import { PosteSecuriteService } from '../../core/security/poste-securite.service
 })
 export class MainLayout {
   protected readonly securite = inject(PosteSecuriteService);
+  protected readonly inactivite = inject(InactiviteService);
 
   constructor() {
     this.securite.demarrer();
+    this.inactivite.demarrer();
+    inject(DestroyRef).onDestroy(() => this.inactivite.arreter());
   }
 }
