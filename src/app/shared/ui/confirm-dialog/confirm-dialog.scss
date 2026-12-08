@@ -1,5 +1,6 @@
 .message {
-  min-width: 360px;
+  min-width: min(360px, 100%); /* jamais plus large que la fenetre (telephone) */
+  overflow-wrap: anywhere;
   margin: 0;
   color: var(--text-primary);
 }
