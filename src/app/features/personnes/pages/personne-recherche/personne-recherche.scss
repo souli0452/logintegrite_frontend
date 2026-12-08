@@ -291,6 +291,8 @@
 
 @media (max-width: 992px) {
   .recherche-container {
-    grid-template-columns: 1fr;
+    /* minmax(0, ...) : sans cela, un champ trop large elargit toute la colonne au-dela de l'ecran */
+    grid-template-columns: minmax(0, 1fr);
   }
+  .recherche-container > * { min-width: 0; }
 }

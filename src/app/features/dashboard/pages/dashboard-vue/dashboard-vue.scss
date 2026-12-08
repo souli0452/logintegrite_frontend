@@ -66,7 +66,7 @@
 
 // Regroupement du Responsive
 @media (max-width: 992px) {
-  .dashboard-graphiques, .dashboard-triple, .dashboard-bas { grid-template-columns: 1fr; }
+  .dashboard-graphiques, .dashboard-triple, .dashboard-bas { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
   .performance-section { grid-template-columns: 1fr; }
@@ -157,6 +157,7 @@
 }
 
 .carte-graphique {
+  min-width: 0; /* une carte de graphique ne doit pas elargir sa colonne au-dela de l'ecran */
   &__titre { font-size: var(--text-base); font-weight: 600; margin: 0 0 1rem; }
   &__zone { height: 280px; position: relative; }
 }

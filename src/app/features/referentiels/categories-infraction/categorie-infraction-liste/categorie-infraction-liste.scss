@@ -8,7 +8,8 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
-  overflow: hidden;
+  overflow-x: auto; /* telephone : on fait defiler le tableau au lieu de couper ses colonnes */
+  overflow-y: hidden;
   box-shadow: var(--shadow-sm);
 
   table {
