@@ -59,7 +59,8 @@
   background: var(--ascelc-blanc);
   border: 1px solid var(--neutre-200);
   border-radius: 10px;
-  overflow: hidden;
+  overflow-x: auto; /* telephone : le tableau defile au lieu d'etre coupe */
+  overflow-y: hidden;
   display: flex;
   flex-direction: column;
 

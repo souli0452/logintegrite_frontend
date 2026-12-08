@@ -1,16 +1,16 @@
-<aside class="sidebar" [class.sidebar--pliee]="state.pliee()" aria-label="Menu principal">
+<aside class="sidebar" [class.sidebar--pliee]="reduite()" aria-label="Menu principal">
   <div class="sidebar__drapeau" aria-hidden="true"></div>
   <div class="sidebar__brand">
     <img src="images/logo-asce.png"
          alt="ASCE-LC, Autorité Supérieure de Contrôle d'État et de Lutte contre la Corruption"
          class="sidebar__logo-img"
-         [class.sidebar__logo-img--pliee]="state.pliee()">
+         [class.sidebar__logo-img--pliee]="reduite()">
   </div>
 
   <nav class="sidebar__nav">
     @for (section of sectionsVisibles(); track $index) {
       <div class="sidebar__section">
-        @if (!state.pliee() && section.titre) {
+        @if (!reduite() && section.titre) {
           <p class="sidebar__section-titre">{{ section.titre }}</p>
         }
         @for (item of section.items; track item.label) {
@@ -20,10 +20,10 @@
                     [class.sidebar__group-header--ouvert]="estOuvert(item.label)"
                     [attr.aria-expanded]="estOuvert(item.label)"
                     (click)="basculerGroupe(item.label)"
-                    [title]="state.pliee() ? item.label : ''"
-                    [attr.aria-label]="state.pliee() ? item.label : null">
+                    [title]="reduite() ? item.label : ''"
+                    [attr.aria-label]="reduite() ? item.label : null">
               <lucide-icon [name]="item.icone" [size]="20" [strokeWidth]="1.75" class="sidebar__group-icone"></lucide-icon>
-              @if (!state.pliee()) {
+              @if (!reduite()) {
                 <span class="sidebar__group-label">{{ item.label }}</span>
                 <lucide-icon
                   [name]="estOuvert(item.label) ? icons['ChevronDown'] : icons['ChevronRight']"
@@ -32,7 +32,7 @@
                   class="sidebar__group-chevron"></lucide-icon>
               }
             </button>
-            @if (estOuvert(item.label) && !state.pliee()) {
+            @if (estOuvert(item.label) && !reduite()) {
               <div class="sidebar__enfants">
                 @for (enfant of item.enfants; track enfant.route) {
                   <a [routerLink]="enfant.route"
@@ -49,10 +49,10 @@
                routerLinkActive="sidebar__item--active"
                [routerLinkActiveOptions]="{ exact: item.route === '/personnes' }"
                class="sidebar__item"
-               [title]="state.pliee() ? item.label : ''"
-               [attr.aria-label]="state.pliee() ? item.label : null">
+               [title]="reduite() ? item.label : ''"
+               [attr.aria-label]="reduite() ? item.label : null">
               <lucide-icon [name]="item.icone" [size]="20" [strokeWidth]="1.75" class="sidebar__item-icone"></lucide-icon>
-              @if (!state.pliee()) {
+              @if (!reduite()) {
                 <span>{{ item.label }}</span>
               }
             </a>
@@ -63,12 +63,12 @@
   </nav>
 
   <div class="sidebar__pied">
-    <button type="button" class="sidebar__bascule" (click)="state.basculer()"
-            [attr.aria-label]="state.pliee() ? 'Déplier le menu' : 'Réduire le menu'"
-            [title]="state.pliee() ? 'Déplier le menu' : 'Réduire le menu'">
-      <lucide-icon [name]="state.pliee() ? icons['PanelLeftOpen'] : icons['PanelLeftClose']" [size]="20" [strokeWidth]="1.75"></lucide-icon>
-      @if (!state.pliee()) {
-        <span>Réduire le menu</span>
+    <button type="button" class="sidebar__bascule" (click)="state.telephone() ? state.fermerTiroir() : state.basculer()"
+            [attr.aria-label]="reduite() ? 'Déplier le menu' : 'Réduire le menu'"
+            [title]="reduite() ? 'Déplier le menu' : 'Réduire le menu'">
+      <lucide-icon [name]="reduite() ? icons['PanelLeftOpen'] : icons['PanelLeftClose']" [size]="20" [strokeWidth]="1.75"></lucide-icon>
+      @if (!reduite()) {
+        <span>{{ state.telephone() ? 'Fermer le menu' : 'Réduire le menu' }}</span>
       }
     </button>
   </div>

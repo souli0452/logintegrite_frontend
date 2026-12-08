@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import {
@@ -25,6 +25,8 @@ import { MENU_PRINCIPAL, MenuSection } from '../menu.config';
 export class Sidebar {
   private readonly auth = inject(AuthService);
   readonly state = inject(SidebarStateService);
+  /** Colonne reduite aux icones : jamais dans le tiroir du telephone, ou les libelles doivent rester lisibles. */
+  readonly reduite = computed(() => this.state.pliee() && !this.state.telephone());
 
   readonly icons: Record<string, LucideIconData> = { ChevronRight, ChevronDown, PanelLeftClose, PanelLeftOpen };
 
@@ -34,6 +36,12 @@ export class Sidebar {
   private readonly urlCourante = toSignal(
     this.router.events.pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd), map((e) => e.urlAfterRedirects), startWith(this.router.url)),
     { initialValue: this.router.url });
+
+  constructor() {
+    // Le tiroir se referme des qu'on a choisi une page.
+    this.router.events.pipe(filter((e) => e instanceof NavigationEnd), takeUntilDestroyed())
+      .subscribe(() => this.state.fermerTiroir());
+  }
 
   /** Definition partagee avec le fil d'Ariane de la barre du haut (voir menu.config.ts). */
   private readonly menu: MenuSection[] = MENU_PRINCIPAL;

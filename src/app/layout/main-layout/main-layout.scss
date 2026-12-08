@@ -27,6 +27,48 @@
   }
 }
 
+/* Telephone : le menu n'est plus une colonne, c'est un tiroir qui glisse par-dessus la page (ouvert par le bouton de la barre du haut). */
+.app-shell__voile { display: none; }
+
+@media (max-width: 600px) {
+  .app-shell {
+    &__sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 1100;
+      transform: translateX(-100%);
+      visibility: hidden;
+      transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.24s;
+    }
+
+    &__voile {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 1090;
+      background: rgb(5 46 22 / 55%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s;
+    }
+
+    &--menu-ouvert &__sidebar {
+      transform: none;
+      visibility: visible;
+      transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
+    }
+
+    &--menu-ouvert &__voile {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell__sidebar, .app-shell__voile { transition: none !important; }
+}
+
 /* Masque posé quand la fenetre perd le focus (outil de capture, autre application, onglet cache) */
 .masque-confidentiel {
   position: fixed;

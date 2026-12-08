@@ -28,3 +28,14 @@
     flex-shrink: 0;
   }
 }
+
+/* Telephone : les boutons d'action passent sous le titre au lieu de sortir de l'ecran. */
+@media (max-width: 600px) {
+  .page-header {
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+
+    &__text { flex: 1 1 100%; }
+    &__actions { flex-shrink: 1; flex-wrap: wrap; }
+  }
+}

@@ -537,3 +537,24 @@
 
   &:disabled { opacity: 0.6; cursor: not-allowed; }
 }
+
+/* Telephone : les etapes tiennent dans la largeur (seule l'etape en cours garde son libelle) et le pied de page suit le contenu. */
+@media (max-width: 600px) {
+  .stepper {
+    padding: var(--spacing-sm) var(--spacing-md);
+
+    &__item:not(&__item--actif) &__label { display: none; }
+    &__ligne { margin: 0 6px; min-width: 8px; }
+  }
+
+  .workflow-footer {
+    bottom: calc(-1 * var(--spacing-md));
+    margin: var(--spacing-lg) calc(-1 * var(--spacing-sm)) calc(-1 * var(--spacing-md));
+    padding: var(--spacing-sm);
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+  }
+
+  .footer-actions-droite { flex: 1 1 auto; justify-content: flex-end; }
+  .btn-suivant, .btn-enregistrer, .btn-retour { padding: 10px 14px; }
+}
