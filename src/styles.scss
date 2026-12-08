@@ -414,3 +414,16 @@ a {
   padding-bottom: 7px !important;
 }
 .mat-mdc-paginator .mat-mdc-select-arrow-wrapper { transform: scale(0.85); }
+
+/* Telephone : les boutons, puces de filtre et listes de tri font au moins 44 px de haut pour etre touches au doigt
+   (ils mesuraient 32 a 35 px). Ordinateur et tablette ne changent pas. */
+@media (max-width: 600px) {
+  .filtre-chip, .puce, .tri-select, .btn-principal, .btn-reset, .btn-search, .carte-rapport__toggle, .dernier-hash__valeur {
+    min-height: 44px;
+  }
+
+  .btn-actions {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
