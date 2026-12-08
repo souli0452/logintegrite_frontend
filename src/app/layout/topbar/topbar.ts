@@ -8,12 +8,14 @@ import { filter, map, startWith } from 'rxjs';
 import {
   LucideAngularModule,
   Search,
+  Menu,
   LogOut,
   ChevronRight,
   ChevronDown,
   LucideIconData
 } from 'lucide-angular';
 import { AuthService } from '../../core/auth/auth.service';
+import { SidebarStateService } from '../../core/services/sidebar-state.service';
 import { trouverEmplacement } from '../menu.config';
 
 const LIBELLES_ROLES: Record<string, string> = {
@@ -34,7 +36,8 @@ const LIBELLES_ROLES: Record<string, string> = {
 export class Topbar {
   readonly auth = inject(AuthService);
   private readonly router = inject(Router);
-  readonly icons: Record<string, LucideIconData> = { Search, LogOut, ChevronRight, ChevronDown };
+  readonly menu = inject(SidebarStateService);
+  readonly icons: Record<string, LucideIconData> = { Search, Menu, LogOut, ChevronRight, ChevronDown };
 
   private readonly champ = viewChild<ElementRef<HTMLInputElement>>('champ');
 

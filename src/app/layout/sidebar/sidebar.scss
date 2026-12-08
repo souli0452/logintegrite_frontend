@@ -1,5 +1,5 @@
 /* Petit ecran (largeur) : la barre reste reservee a 72px dans la mise en page et, une fois depliee, passe PAR-DESSUS le contenu. */
-@media (max-width: 900px) {
+@media (min-width: 601px) and (max-width: 900px) {
   :host {
     display: block;
     width: 72px;

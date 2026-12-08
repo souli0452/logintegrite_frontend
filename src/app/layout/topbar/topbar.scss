@@ -14,6 +14,25 @@
 
   &__spacer { flex: 1 1 auto; }
 
+  /* Bouton du menu : visible sur telephone seulement */
+  &__menu {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    margin-left: -8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+
+    &:hover { background: rgb(15 23 42 / 6%); }
+    &:focus-visible { outline: 2px solid var(--asce-green-deep); outline-offset: 2px; }
+  }
+
   /* ---- Fil d'Ariane ---- */
   &__fil {
     display: flex;
@@ -159,6 +178,7 @@
 }
 
 @media (max-width: 600px) {
+  .topbar__menu { display: inline-flex; }
   .topbar__fil { display: none; }
   .topbar__spacer { display: none; }
   .topbar__search { flex: 1 1 auto; }

@@ -21,4 +21,15 @@ describe('SidebarStateService', () => {
     TestBed.inject(SidebarStateService).reduire();
     expect(localStorage.getItem('logintegrite.menu.plie')).toBe('1');
   });
+
+  it('le tiroir du telephone s ouvre, se ferme et n est jamais memorise', () => {
+    const service = TestBed.inject(SidebarStateService);
+
+    expect(service.tiroirOuvert()).toBe(false);
+    service.basculerTiroir();
+    expect(service.tiroirOuvert()).toBe(true);
+    service.fermerTiroir();
+    expect(service.tiroirOuvert()).toBe(false);
+    expect(localStorage.getItem('logintegrite.menu.plie')).toBeNull();
+  });
 });

@@ -1,5 +1,6 @@
-<div class="app-shell">
+<div class="app-shell" [class.app-shell--menu-ouvert]="menu.tiroirOuvert()">
   <app-sidebar class="app-shell__sidebar"></app-sidebar>
+  <div class="app-shell__voile" (click)="menu.fermerTiroir()" aria-hidden="true"></div>
   <div class="app-shell__main">
     <app-topbar></app-topbar>
     <main class="app-shell__content">
